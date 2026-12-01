@@ -1,0 +1,695 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Nazwan Game Studio</title>
+
+<style>
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+:root {
+    --bg: #081521;
+    --glass: rgba(255,255,255,0.055);
+    --border: rgba(255,255,255,0.12);
+    --mint: #78e6d0;
+    --text: #edf7fa;
+    --muted: #a6b8c5;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    overflow-x: hidden;
+    line-height: 1.7;
+}
+
+/* BACKGROUND CAHAYA */
+body::before,
+body::after {
+    content: "";
+    position: fixed;
+    width: 350px;
+    height: 350px;
+    border-radius: 50%;
+    filter: blur(110px);
+    opacity: 0.16;
+    pointer-events: none;
+    z-index: -1;
+}
+
+body::before {
+    background: #42d9c0;
+    top: -100px;
+    left: -100px;
+}
+
+body::after {
+    background: #527be8;
+    bottom: -100px;
+    right: -100px;
+}
+
+a {
+    color: inherit;
+    text-decoration: none;
+}
+
+.container {
+    width: min(1120px, 90%);
+    margin: auto;
+}
+
+/* NAVBAR */
+header {
+    position: sticky;
+    top: 12px;
+    z-index: 100;
+    width: min(1120px, 94%);
+    margin: 12px auto 0;
+    padding: 14px 22px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+    background: rgba(14, 31, 45, 0.76);
+    border: 1px solid var(--border);
+    border-radius: 22px;
+    backdrop-filter: blur(22px);
+    -webkit-backdrop-filter: blur(22px);
+    box-shadow: 0 8px 35px rgba(0,0,0,0.15);
+}
+
+.logo {
+    font-size: 19px;
+    font-weight: 800;
+    color: var(--mint);
+    white-space: nowrap;
+}
+
+nav {
+    display: flex;
+    gap: 22px;
+}
+
+nav a {
+    color: var(--muted);
+    font-size: 14px;
+    transition: 0.25s;
+}
+
+nav a:hover {
+    color: var(--mint);
+}
+
+/* HERO */
+.hero {
+    min-height: 590px;
+    display: grid;
+    grid-template-columns: 1.1fr 0.9fr;
+    align-items: center;
+    gap: 50px;
+    padding-top: 75px;
+    padding-bottom: 75px;
+}
+
+.tag {
+    display: inline-block;
+    padding: 7px 14px;
+    border: 1px solid rgba(120,230,208,0.23);
+    border-radius: 30px;
+    background: rgba(120,230,208,0.07);
+    color: var(--mint);
+    font-size: 12px;
+    letter-spacing: 1px;
+    margin-bottom: 22px;
+}
+
+.hero h1 {
+    font-size: clamp(42px, 6vw, 68px);
+    line-height: 1.12;
+    letter-spacing: -2px;
+    margin-bottom: 22px;
+}
+
+.hero h1 span {
+    color: var(--mint);
+}
+
+.hero p {
+    color: var(--muted);
+    max-width: 490px;
+    margin-bottom: 28px;
+}
+
+.btn {
+    display: inline-block;
+    padding: 13px 22px;
+    border-radius: 13px;
+    background: var(--mint);
+    color: #09201f;
+    font-weight: bold;
+    transition: 0.25s;
+}
+
+.btn:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 8px 28px rgba(120,230,208,0.15);
+}
+
+.btn-glass {
+    background: var(--glass);
+    color: var(--text);
+    border: 1px solid var(--border);
+    margin-left: 8px;
+}
+
+/* LIQUID GLASS */
+.glass {
+    background: linear-gradient(
+        135deg,
+        rgba(255,255,255,0.09),
+        rgba(255,255,255,0.025)
+    );
+    border: 1px solid var(--border);
+    border-radius: 25px;
+    backdrop-filter: blur(22px);
+    -webkit-backdrop-filter: blur(22px);
+    box-shadow:
+        inset 0 1px 0 rgba(255,255,255,0.07),
+        0 20px 50px rgba(0,0,0,0.12);
+    transition: transform 0.3s, border-color 0.3s;
+}
+
+.glass:hover {
+    border-color: rgba(120,230,208,0.28);
+    transform: translateY(-4px);
+}
+
+/* GAME PREVIEW */
+.game-box {
+    padding: 25px;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+}
+
+.game-box::before {
+    content: "";
+    position: absolute;
+    width: 180px;
+    height: 180px;
+    background: rgba(120,230,208,0.12);
+    filter: blur(70px);
+    top: 20px;
+    left: 50%;
+    transform: translateX(-50%);
+    pointer-events: none;
+}
+
+.game-icon {
+    position: relative;
+    font-size: 70px;
+    margin: 12px 0;
+    animation: float 3s ease-in-out infinite;
+}
+
+.game-box h2 {
+    position: relative;
+    color: var(--mint);
+    margin: 10px 0;
+}
+
+.game-box p {
+    position: relative;
+    font-size: 14px;
+    margin-bottom: 22px;
+}
+
+.game-screen {
+    position: relative;
+    width: 100%;
+    height: 180px;
+    border-radius: 17px;
+    overflow: hidden;
+    border: 1px solid var(--border);
+    background:
+        radial-gradient(circle at 20% 30%,
+        rgba(120,230,208,0.12), transparent 35%),
+        #0b1d2b;
+}
+
+.game-screen iframe {
+    width: 100%;
+    height: 100%;
+    border: none;
+    display: block;
+}
+
+.game-label {
+    display: inline-block;
+    font-size: 12px;
+    color: var(--mint);
+    background: rgba(120,230,208,0.08);
+    border: 1px solid rgba(120,230,208,0.17);
+    padding: 5px 12px;
+    border-radius: 20px;
+}
+
+/* SECTIONS */
+section.content {
+    padding-top: 55px;
+    padding-bottom: 65px;
+    scroll-margin-top: 100px;
+}
+
+.section-head {
+    margin-bottom: 28px;
+}
+
+.section-head h2 {
+    font-size: 30px;
+    margin-bottom: 7px;
+}
+
+.section-head p {
+    color: var(--muted);
+    font-size: 14px;
+}
+
+.cards {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 20px;
+}
+
+.card {
+    padding: 25px;
+}
+
+.card-icon {
+    font-size: 30px;
+    margin-bottom: 13px;
+}
+
+.card h3 {
+    font-size: 18px;
+    margin-bottom: 8px;
+}
+
+.card p {
+    color: var(--muted);
+    font-size: 14px;
+}
+
+.card .small-link {
+    display: inline-block;
+    margin-top: 18px;
+    color: var(--mint);
+    font-size: 13px;
+    font-weight: bold;
+}
+
+/* FORM PESAN */
+.order {
+    padding: 30px;
+}
+
+.order h2 {
+    font-size: 28px;
+    margin-bottom: 8px;
+}
+
+.order > p {
+    color: var(--muted);
+    margin-bottom: 20px;
+    font-size: 14px;
+}
+
+label {
+    display: block;
+    margin: 16px 0 7px;
+    font-size: 14px;
+}
+
+select,
+input,
+textarea {
+    width: 100%;
+    padding: 14px;
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    background: #102536;
+    color: var(--text);
+    font: inherit;
+    outline: none;
+}
+
+select:focus,
+input:focus,
+textarea:focus {
+    border-color: var(--mint);
+}
+
+select option {
+    background: #102536;
+    color: white;
+}
+
+button {
+    border: none;
+    cursor: pointer;
+    font: inherit;
+}
+
+.order button {
+    width: 100%;
+    margin-top: 18px;
+}
+
+#hasil {
+    display: none;
+    margin-top: 20px;
+    padding: 18px;
+    background: rgba(120,230,208,0.07);
+    border: 1px solid rgba(120,230,208,0.2);
+    border-radius: 13px;
+    color: var(--mint);
+}
+
+#hasil.show {
+    display: block;
+}
+
+#hasil strong {
+    display: block;
+    font-size: 25px;
+    margin-top: 5px;
+}
+
+/* FOOTER */
+footer {
+    border-top: 1px solid var(--border);
+    padding: 28px 5%;
+    text-align: center;
+    color: var(--muted);
+    font-size: 13px;
+}
+
+footer span {
+    color: var(--mint);
+}
+
+/* ANIMATION */
+@keyframes float {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-9px); }
+}
+
+/* MOBILE */
+@media (max-width: 760px) {
+    header {
+        padding: 13px 15px;
+    }
+
+    .logo {
+        font-size: 15px;
+    }
+
+    nav {
+        gap: 11px;
+    }
+
+    nav a {
+        font-size: 12px;
+    }
+
+    .hero {
+        grid-template-columns: 1fr;
+        gap: 35px;
+        padding-top: 65px;
+        padding-bottom: 35px;
+    }
+
+    .hero h1 {
+        font-size: 48px;
+    }
+
+    .game-box {
+        padding: 20px;
+    }
+
+    .cards {
+        grid-template-columns: 1fr;
+        gap: 15px;
+    }
+
+    section.content {
+        padding-top: 35px;
+        padding-bottom: 45px;
+    }
+
+    .section-head h2 {
+        font-size: 26px;
+    }
+
+    .order {
+        padding: 22px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+        animation: none !important;
+        scroll-behavior: auto !important;
+        transition: none !important;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <a href="#" class="logo">🎮 Nazwan Studio</a>
+    <nav>
+        <a href="#game">Game</a>
+        <a href="#layanan">Layanan</a>
+        <a href="#pesan">Pesan</a>
+    </nav>
+</header>
+
+<main>
+
+<div class="container">
+    <section class="hero">
+        <div>
+            <div class="tag">✦ CREATIVE GAME STUDIO</div>
+
+            <h1>
+                Ide kecil.<br>
+                <span>Petualangan</span><br>
+                besar.
+            </h1>
+
+            <p>
+                Selamat datang di Nazwan Game Studio!
+                Jelajahi dunia game, temukan ide kreatif,
+                dan ubah imajinasimu menjadi permainan yang seru.
+            </p>
+
+            <a href="#game" class="btn">Jelajahi Game ↗</a>
+            <a href="#layanan" class="btn btn-glass">Layanan</a>
+        </div>
+
+        <div class="game-box glass">
+            <div class="game-label">✦ FEATURED GAME</div>
+            <div class="game-icon">🐍</div>
+            <h2>Ular Angka</h2>
+            <p>
+                Gerakkan ular, kumpulkan angka,
+                dan pecahkan rekor skor tertinggimu!
+            </p>
+
+            <div class="game-screen">
+                <iframe
+                    src="ular angka.html"
+                    title="Game Ular Angka"
+                    loading="lazy">
+                </iframe>
+            </div>
+
+            <p style="margin:15px 0 0;font-size:12px">
+                Mini game · Logika · Petualangan
+            </p>
+        </div>
+    </section>
+
+    <section class="content" id="game">
+        <div class="section-head">
+            <h2>Game Pilihan 🎮</h2>
+            <p>Temukan keseruan di setiap permainan.</p>
+        </div>
+
+        <div class="cards">
+            <article class="card glass">
+                <div class="card-icon">🐍</div>
+                <h3>Ular Angka</h3>
+                <p>
+                    Makan angka, hindari rintangan,
+                    dan kumpulkan skor sebanyak mungkin.
+                </p>
+                <a href="ular angka.html" class="small-link">
+                    Mainkan Game ↗
+                </a>
+            </article>
+
+            <article class="card glass">
+                <div class="card-icon">🧠</div>
+                <h3>Tantangan Logika</h3>
+                <p>
+                    Asah kemampuan berpikir dan selesaikan
+                    tantangan yang menguji kecerdasanmu.
+                </p>
+                <a href="#pesan" class="small-link">
+                    Lihat Paket ↗
+                </a>
+            </article>
+
+            <article class="card glass">
+                <div class="card-icon">✨</div>
+                <h3>Game Custom</h3>
+                <p>
+                    Kembangkan ide permainan unik
+                    sesuai kreativitas dan imajinasimu.
+                </p>
+                <a href="#pesan" class="small-link">
+                    Buat Game ↗
+                </a>
+            </article>
+        </div>
+    </section>
+
+    <section class="content" id="layanan">
+        <div class="section-head">
+            <h2>Apa yang Kami Buat? ✦</h2>
+            <p>Dari ide sederhana menjadi karya digital.</p>
+        </div>
+
+        <div class="cards">
+            <article class="card glass">
+                <div class="card-icon">🎨</div>
+                <h3>Desain Game</h3>
+                <p>
+                    Membuat tampilan, karakter, dan
+                    pengalaman bermain yang menarik.
+                </p>
+            </article>
+
+            <article class="card glass">
+                <div class="card-icon">💻</div>
+                <h3>Game Coding</h3>
+                <p>
+                    Menyusun kode dan logika agar
+                    permainan dapat berjalan dengan baik.
+                </p>
+            </article>
+
+            <article class="card glass">
+                <div class="card-icon">💡</div>
+                <h3>Ide Kreatif</h3>
+                <p>
+                    Mengembangkan konsep baru menjadi
+                    pengalaman bermain yang menyenangkan.
+                </p>
+            </article>
+        </div>
+    </section>
+
+    <section class="content" id="pesan">
+        <div class="order glass">
+            <div class="tag">✦ LET'S CREATE</div>
+            <h2>Pesan Game Custom</h2>
+            <p>
+                Pilih paket untuk melihat estimasi harga
+                pembuatan game impianmu.
+            </p>
+
+            <label for="paket">Pilih paket game</label>
+            <select id="paket">
+                <option value="">Pilih paket...</option>
+                <option value="basic">Basic</option>
+                <option value="standard">Standard</option>
+                <option value="premium">Premium</option>
+                <option value="supreme">Supreme</option>
+            </select>
+
+            <button class="btn" onclick="hitungHarga()">
+                Hitung Harga ↗
+            </button>
+
+            <div id="hasil" aria-live="polite"></div>
+        </div>
+    </section>
+</div>
+
+</main>
+
+<footer>
+    © 2026 <span>Nazwan Game Studio</span> ·
+    Dibuat dengan kreativitas ✦
+</footer>
+
+<script>
+function hitungHarga() {
+    const paket = document.getElementById("paket").value;
+    const hasil = document.getElementById("hasil");
+
+    const daftar = {
+        basic: {
+            nama: "Basic",
+            harga: 100000
+        },
+        standard: {
+            nama: "Standard",
+            harga: 250000
+        },
+        premium: {
+            nama: "Premium",
+            harga: 500000
+        },
+        supreme: {
+            nama: "Supreme",
+            harga: 1000000
+        }
+    };
+
+    if (!daftar[paket]) {
+        hasil.classList.add("show");
+        hasil.textContent = "Silakan pilih paket terlebih dahulu!";
+        return;
+    }
+
+    const pilihan = daftar[paket];
+
+    hasil.classList.add("show");
+    hasil.innerHTML =
+        "Paket " + pilihan.nama +
+        "<strong>Rp" +
+        pilihan.harga.toLocaleString("id-ID") +
+        "</strong><span style='font-size:12px;color:#a6b8c5'>" +
+        "Estimasi harga paket game</span>";
+}
+</script>
+
+</body> 
+</html>
